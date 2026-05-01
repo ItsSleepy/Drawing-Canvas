@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Drawing Canvas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="flex flex-col h-screen overflow-hidden bg-gray-900 text-gray-100">
+
+  <!-- TOP TOOLBAR -->
+  <div id="toolbar" class="toolbar flex flex-wrap items-center gap-2 px-3 py-2 flex-shrink-0">
+
+    <!-- Tool Buttons -->
+    <div class="tool-group flex items-center gap-1">
+      <button class="tool-btn active" data-tool="pencil" title="Pencil (P)">
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+        <span class="tool-label">Pencil</span>
+      </button>
+      <button class="tool-btn" data-tool="eraser" title="Eraser (E)">
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 20H7L3 16l10-10 7 7-2.5 2.5"/><path d="M6.0001 11L13 18"/>
+        </svg>
+        <span class="tool-label">Eraser</span>
+      </button>
+      <button class="tool-btn" data-tool="line" title="Line (L)">
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="5" y1="19" x2="19" y2="5"/>
+        </svg>
+        <span class="tool-label">Line</span>
+      </button>
+      <button class="tool-btn" data-tool="rect" title="Rectangle (R)">
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+        </svg>
+        <span class="tool-label">Rect</span>
+      </button>
+      <button class="tool-btn" data-tool="circle" title="Circle (C)">
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+        </svg>
+        <span class="tool-label">Circle</span>
+      </button>
+      <button class="tool-btn" data-tool="fill" title="Fill (F)">
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 11L8.93 1 7.5 2.43 10.07 5H3v2h9.07l7 7H19z"/><path d="M11.64 6.36L6.36 11.64A1 1 0 006 12.5V17a1 1 0 001 1h4.5a1 1 0 00.7-.29l5.3-5.3-6-6z" fill="currentColor" stroke="none" opacity="0.6"/><path d="M20.71 16.29l-1-1a1 1 0 00-1.41 0L15 18.59 12.41 16 11 17.41l2.59 2.59-1.3 1.3A1 1 0 0012 22h8a1 1 0 001-1v-3a1 1 0 00-.29-.71z" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="tool-label">Fill</span>
+      </button>
+    </div>
+
+    <div class="toolbar-sep"></div>
+
+    <!-- Fill mode toggle -->
+    <div class="tool-group flex items-center gap-1">
+      <button class="tool-btn" id="fillToggleBtn" title="Toggle filled shapes">
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1">
+          <rect x="3" y="3" width="18" height="18" rx="2" fill="currentColor" opacity="0.5"/>
+        </svg>
+        <span class="tool-label">Filled</span>
+      </button>
+    </div>
+
+    <div class="toolbar-sep"></div>
+
+    <!-- Color Swatches -->
+    <div class="tool-group flex items-center gap-1 flex-wrap">
+      <div class="swatches flex flex-wrap gap-1">
+        <button class="swatch active" data-color="#000000" style="background:#000000;" title="Black"></button>
+        <button class="swatch" data-color="#ffffff" style="background:#ffffff;" title="White"></button>
+        <button class="swatch" data-color="#ef4444" style="background:#ef4444;" title="Red"></button>
+        <button class="swatch" data-color="#f97316" style="background:#f97316;" title="Orange"></button>
+        <button class="swatch" data-color="#eab308" style="background:#eab308;" title="Yellow"></button>
+        <button class="swatch" data-color="#22c55e" style="background:#22c55e;" title="Green"></button>
+        <button class="swatch" data-color="#06b6d4" style="background:#06b6d4;" title="Cyan"></button>
+        <button class="swatch" data-color="#3b82f6" style="background:#3b82f6;" title="Blue"></button>
+        <button class="swatch" data-color="#a855f7" style="background:#a855f7;" title="Purple"></button>
+        <button class="swatch" data-color="#ec4899" style="background:#ec4899;" title="Pink"></button>
+        <button class="swatch" data-color="#92400e" style="background:#92400e;" title="Brown"></button>
+        <button class="swatch" data-color="#6b7280" style="background:#6b7280;" title="Gray"></button>
+      </div>
+      <label class="custom-color-wrap" title="Custom color">
+        <input type="color" id="customColorPicker" value="#000000" />
+        <span class="custom-color-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+            <circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>
+          </svg>
+        </span>
+      </label>
+      <div id="activeColorDisplay" class="active-color-display" title="Current color" style="background:#000000;"></div>
+    </div>
+
+    <div class="toolbar-sep"></div>
+
+    <!-- Brush Size -->
+    <div class="tool-group flex items-center gap-2">
+      <label class="text-xs text-gray-400 whitespace-nowrap">Size</label>
+      <input type="range" id="brushSize" min="1" max="50" value="4" class="brush-slider" />
+      <span id="brushSizeValue" class="text-xs text-gray-300 w-5 text-center">4</span>
+      <div id="brushPreview" class="brush-preview"></div>
+    </div>
+
+    <div class="toolbar-sep"></div>
+
+    <!-- Actions -->
+    <div class="tool-group flex items-center gap-1">
+      <button id="undoBtn" class="action-btn" title="Undo (Ctrl+Z)">
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/>
+        </svg>
+        <span class="tool-label">Undo</span>
+      </button>
+      <button id="clearBtn" class="action-btn" title="Clear canvas">
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
+        </svg>
+        <span class="tool-label">Clear</span>
+      </button>
+      <button id="saveBtn" class="action-btn save-btn" title="Save as PNG">
+        <svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span class="tool-label">Save PNG</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- MAIN CANVAS AREA -->
+  <div id="canvasWrapper" class="canvas-wrapper flex-1 flex items-center justify-center overflow-auto">
+    <canvas id="drawingCanvas"></canvas>
+  </div>
+
+  <!-- STATUS BAR -->
+  <div id="statusBar" class="status-bar flex items-center gap-4 px-4 py-1 flex-shrink-0 text-xs text-gray-400">
+    <span>Tool: <span id="statusTool" class="text-gray-200 font-medium">Pencil</span></span>
+    <span class="status-sep"></span>
+    <span>X: <span id="statusX" class="text-gray-200">0</span> &nbsp;Y: <span id="statusY" class="text-gray-200">0</span></span>
+    <span class="status-sep"></span>
+    <span>Canvas: <span id="statusSize" class="text-gray-200">1200 × 700</span></span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
